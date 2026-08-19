@@ -1,0 +1,153 @@
+:root {
+  --navy: #123b60;
+  --blue: #1976ad;
+  --sky: #eaf7ff;
+  --line: #c9e4f3;
+  --muted: #678196;
+  --white: #ffffff;
+  --canvas: #f1f9fe;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--navy); font-family: "DM Sans", Arial, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3, .brand { font-family: "Plus Jakarta Sans", Arial, sans-serif; }
+#login-page { display: none !important; }
+.app-page { min-height: 100vh; display: flex; }
+
+.brand { display: flex; align-items: center; gap: 9px; font-size: 1.3rem; font-weight: 800; letter-spacing: -.05em; }
+.brand-mark { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 8px; background: var(--blue); color: white; }
+.sidebar-logo { width: 31px; height: 31px; border: 1px solid #b9ddef; border-radius: 50%; background: white; object-fit: contain; }
+.sidebar { width: 245px; padding: 29px 19px; display: flex; flex-direction: column; background: white; border-right: 1px solid var(--line); }
+.sidebar nav { display: grid; gap: 8px; margin-top: 56px; }
+.sidebar nav a { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 8px; color: var(--muted); font-size: .88rem; text-decoration: none; }
+.sidebar nav a.active { background: #e6f4fc; color: var(--blue); font-weight: 700; }
+.sidebar-bottom { margin-top: auto; }
+.operator { display: flex; gap: 10px; align-items: center; padding: 14px 10px; border-top: 1px solid var(--line); }
+.avatar { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: #dceffc; color: var(--blue); font-size: .7rem; font-weight: 800; }
+.operator strong, .operator small { display: block; font-size: .73rem; }
+.operator small { margin-top: 3px; color: var(--muted); font-size: .66rem; }
+
+.workspace { width: 100%; min-height: 100vh; max-width: 1500px; margin: auto; padding: 45px clamp(1.5rem, 5vw, 5rem); background: linear-gradient(90deg, rgba(241,249,254,.93), rgba(241,249,254,.82)), url("wallpaper-bgn.jpg") center / cover fixed; }
+.topbar { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 33px; }
+.eyebrow { color: var(--blue); font-size: .68rem; font-weight: 800; letter-spacing: .14em; }
+.topbar h1 { margin: 8px 0 7px; font-size: 2rem; letter-spacing: -.06em; }
+.muted { color: var(--muted); font-size: .89rem; line-height: 1.5; }
+.date-box { padding: 9px 12px; border-radius: 7px; background: white; box-shadow: 0 8px 24px rgba(26,91,134,.08); color: var(--muted); font-size: .77rem; }
+.dashboard-grid { display: grid; grid-template-columns: minmax(420px, 1.05fr) minmax(380px, .95fr); gap: 27px; align-items: start; }
+.form-card { padding: 27px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 8px 24px rgba(26,91,134,.08); }
+.card-heading, .preview-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.card-heading h2, .preview-top h2 { font-size: 1.1rem; letter-spacing: -.035em; }
+.card-heading p { margin-top: 5px; color: var(--muted); font-size: .78rem; }
+.step { padding: 5px 8px; border-radius: 5px; background: #e8f5fc; color: var(--blue); font-size: .72rem; font-weight: 800; }
+.field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; margin-top: 25px; }
+.field-grid label, .quantity-label { position: relative; color: var(--navy); font-size: .77rem; font-weight: 700; }
+.unit { margin-left: 3px; color: #8297a6; font-weight: 500; }
+.field-grid input, .quantity-label input { display: block; width: 100%; height: 43px; margin-top: 7px; padding: 0 11px; border: 1px solid var(--line); border-radius: 7px; outline-color: var(--blue); color: var(--navy); font: inherit; }
+.card-divider { height: 1px; margin: 29px 0; background: var(--line); }
+.compact { align-items: center; }
+.print-settings { display: grid; grid-template-columns: 130px 1fr; gap: 24px; align-items: end; margin-top: 20px; }
+.portion-select p { margin-bottom: 7px; font-size: .77rem; font-weight: 700; }
+.segment { display: flex; padding: 3px; border-radius: 8px; background: #edf5f9; }
+.segment label { flex: 1; cursor: pointer; }
+.segment input { display: none; }
+.segment span { display: block; padding: 9px 5px; border-radius: 6px; color: var(--muted); font-size: .76rem; font-weight: 700; text-align: center; }
+.segment input:checked + span { background: white; color: var(--blue); box-shadow: 0 1px 4px #c9dce7; }
+.primary-button, .print-button { width: 100%; height: 50px; border: 0; border-radius: 8px; cursor: pointer; font: 700 .9rem "DM Sans", sans-serif; transition: .2s; }
+.primary-button { display: flex; justify-content: center; gap: 14px; align-items: center; margin-top: 28px; background: var(--blue); color: white; }
+.primary-button:hover, .print-button:hover { background: #105c8d; transform: translateY(-1px); }
+
+.preview-top { align-items: end; margin: 4px 0 15px; }
+.preview-top h2 { margin-top: 6px; font-size: 1.22rem; }
+.preview-top > span { padding: 6px 9px; border-radius: 20px; background: #e7f6e9; color: #24814e; font-size: .74rem; }
+.label-stage { display: grid; min-height: 500px; padding: 30px; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: #dff1fb; }
+.nutrition-label { width: min(100%, 395px); height: 210px; overflow: hidden; padding: 12px; border: 1px solid var(--blue); border-radius: 5px; background: linear-gradient(rgba(255,255,255,.68), rgba(255,255,255,.68)), url("wallpaper-bgn.jpg") center / cover; box-shadow: 0 10px 22px rgba(25,118,173,.13); color: var(--navy); }
+.label-header { position: relative; display: flex; gap: 9px; align-items: center; margin: -12px -12px 7px; padding: 9px 12px 7px; border-bottom: 3px solid var(--blue); background: rgba(255,255,255,.18); }
+.label-logo { width: 41px; height: 41px; border: 1px solid #b9ddef; border-radius: 50%; background: white; object-fit: contain; }
+.label-kicker { display: block; color: var(--blue); font-size: .48rem; font-weight: 800; letter-spacing: .11em; }
+.label-header h3 { margin: 2px 0; font-size: 1rem; font-weight: 800; letter-spacing: -.05em; line-height: 1.1; }
+.portion-name { position: absolute; right: 2.5mm; bottom: .8mm; color: #47758f; font-size: 5.4pt; font-weight: 700; }
+.nutrition-title { margin: .2mm 0 .5mm; color: #0b5c90; font-size: 5pt; font-weight: 800; letter-spacing: .1em; text-align: center; text-shadow: 0 1px rgba(255,255,255,.8); }
+.label-header::after { content: none; }
+.consume-by { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; padding: 6px 8px; border: 1px solid #c7e7f6; border-radius: 3px; background: #eaf7ff; }
+.consume-by span, .consume-by strong { color: #246f9e; font-size: .52rem; }
+.nutrition-list { display: grid; grid-template-columns: 1fr 1fr; gap: .8mm; }
+.nutrition-list > div { display: flex; justify-content: space-between; padding: .75mm 1mm; border: .25mm solid #b5d9eb; border-radius: .5mm; background: rgba(255,255,255,.56); color: #123b60; font-size: 6pt; font-weight: 600; }
+.nutrition-list > div:nth-child(5) { grid-column: 1; }
+.nutrition-list b { color: #073f66; font-size: 6.7pt; font-weight: 800; }
+.nutrition-list small { color: var(--muted); font-size: .5rem; font-weight: 500; }
+.warning { display: flex; gap: 1.5mm; align-items: center; margin: 1.2mm 0; padding: .75mm 1mm; border: .25mm solid #f2b7b7; border-radius: .5mm; background: #fff1f1; color: #b42318; font-size: 4.8pt; font-weight: 700; }
+.nutrition-list > .consume-by { margin: 0; padding: .75mm 1mm; border-width: .25mm; font-size: 5.3pt; }
+.warning span { display: grid; width: 3.2mm; height: 2.9mm; flex: 0 0 3.2mm; place-items: center; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: #d92d20; color: white; font-size: 4pt; font-weight: 800; line-height: 1; padding-top: .5mm; }
+.label-footer { display: flex; justify-content: space-between; margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--line); color: #62ccf6; font-size: .48rem; }
+.label-footer span:first-child { color: var(--blue); font-weight: 800; letter-spacing: .04em; }
+.print-button { margin-top: 15px; background: #278fc6; color: white; font-size: 1rem; }
+
+@media (max-width: 900px) {
+  .sidebar { width: 80px; padding: 25px 10px; }
+  .sidebar .brand { justify-content: center; font-size: 0; }
+  .sidebar nav a { justify-content: center; padding: 12px; font-size: 0; }
+  .sidebar nav a span { font-size: 1.15rem; }
+  .operator { justify-content: center; padding: 14px 0; }
+  .operator div, .sidebar-bottom { display: none; }
+  .workspace { padding: 35px 25px; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .preview-column { max-width: 620px; }
+}
+@media (max-width: 560px) {
+  .app-page { display: block; }
+  .sidebar { width: 100%; height: 67px; padding: 12px 18px; flex-direction: row; align-items: center; }
+  .sidebar nav { display: flex; margin: 0 0 0 auto; }
+  .sidebar nav a:first-child { font-size: .78rem; }
+  .sidebar nav a:last-child { display: none; }
+  .workspace { padding: 28px 16px; }
+  .topbar { display: block; }
+  .date-box { display: inline-block; margin-top: 16px; }
+  .field-grid, .print-settings { grid-template-columns: 1fr; }
+  .label-stage { min-height: 280px; padding: 18px; }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 5mm; }
+  body { background: white; }
+  .sidebar, .topbar, .form-card, .preview-top, .print-button { display: none !important; }
+  .app-page, .workspace, .preview-column { display: block; width: auto; min-height: 0; max-width: none; margin: 0; padding: 0; background: none !important; }
+  .label-stage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3mm; min-height: 0; padding: 0; border: 0; border-radius: 0; background: white; place-items: start; }
+  .nutrition-label { width: 88mm; height: 46mm; justify-self: center; padding: 2.5mm; overflow: hidden; border: .45mm solid #176898; border-radius: 1mm; box-shadow: none; }
+  .label-header { gap: 2.5mm; margin: -2.5mm -2.5mm 1.2mm; padding: 1.8mm 2.5mm 1.4mm; border-bottom: .5mm solid #176898; background: rgba(255,255,255,.18); }
+  .label-logo { width: 9mm; height: 9mm; border-width: .3mm; }
+  .label-kicker { font-size: 4.5pt; letter-spacing: .08em; }
+  .label-header h3 { margin: .3mm 0; font-size: 9pt; line-height: 1; }
+  .portion-name { right: 2.5mm; bottom: .8mm; font-size: 5.4pt; }
+  .nutrition-title { margin: .2mm 0 .5mm; font-size: 5pt; }
+  .consume-by { margin: 1.2mm 0; padding: 1.2mm 1.7mm; }
+  .consume-by span, .consume-by strong { font-size: 5.3pt; }
+  .nutrition-list { gap: .8mm; }
+  .nutrition-list > div { padding: .75mm 1mm; border-width: .25mm; font-size: 6pt; }
+  .nutrition-list b { font-size: 6.7pt; }
+  .nutrition-list small { font-size: 4.8pt; }
+  .warning { gap: 1.5mm; margin: 1.2mm 0; padding: .75mm 1mm; font-size: 4.8pt; white-space: nowrap; }
+  .nutrition-list > .consume-by { margin: 0; padding: .75mm 1mm; border-width: .25mm; font-size: 5.3pt; }
+  .warning span { width: 3.2mm; height: 2.9mm; flex-basis: 3.2mm; font-size: 4pt; padding-top: .5mm; }
+  .label-footer { margin-top: 1.1mm; padding-top: 1mm; font-size: 4.4pt; }
+}
+
+/* Satu sumber gaya label: layar memakai proporsi fisik yang sama dengan cetak. */
+.nutrition-label { width: 88mm; height: 46mm; padding: 2.5mm; overflow: hidden; border: .45mm solid #176898; border-radius: 1mm; box-shadow: none; }
+.label-header { gap: 2.5mm; margin: -2.5mm -2.5mm 1.2mm; padding: 1.8mm 2.5mm 1.4mm; border-bottom: .5mm solid #176898; background: rgba(255,255,255,.18); }
+.label-logo { width: 9mm; height: 9mm; border-width: .3mm; }
+.label-kicker { font-size: 4.5pt; letter-spacing: .08em; }
+.label-header h3 { margin: .3mm 0; font-size: 9pt; line-height: 1; }
+.portion-name { right: 2.5mm; bottom: .8mm; font-size: 5.4pt; }
+.nutrition-title { margin: .2mm 0 .5mm; font-size: 5pt; }
+.label-header::after { content: none; }
+.consume-by { margin: 1.2mm 0; padding: 1.2mm 1.7mm; }
+.consume-by span, .consume-by strong { font-size: 5.3pt; }
+.nutrition-list { gap: .8mm; }
+.nutrition-list > div { padding: .75mm 1mm; border-width: .25mm; font-size: 6pt; }
+.nutrition-list b { font-size: 6.7pt; }
+.nutrition-list small { font-size: 4.8pt; }
+.warning { gap: 1.5mm; margin: 1.2mm 0; padding: .75mm 1mm; font-size: 4.8pt; white-space: nowrap; }
+.nutrition-list > .consume-by { margin: 0; padding: .75mm 1mm; border-width: .25mm; font-size: 5.3pt; }
+.warning span { width: 3.2mm; height: 2.9mm; flex-basis: 3.2mm; font-size: 4pt; padding-top: .5mm; }
+.label-footer { margin-top: 1.1mm; padding-top: 1mm; font-size: 4.4pt; }
+@media print { .nutrition-label { border-width: .7mm; } .label-header { border-bottom-color: #8fd3ee; } }

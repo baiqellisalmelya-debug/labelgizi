@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GiziLabel — Cetak Label Nilai Gizi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="login-page" class="login-page">
+      <section class="login-intro">
+        <div class="brand"><img class="sidebar-logo" src="logo-bgn.jpg" alt="Logo Badan Gizi Nasional" /> GiziLabel</div>
+        <div class="intro-copy">
+          <p class="eyebrow">PENGELOLAAN MAKANAN</p>
+          <h1>Label yang jelas,<br />sajian yang aman.</h1>
+          <p>Kelola informasi nilai gizi dan cetak label makanan dalam beberapa langkah sederhana.</p>
+        </div>
+        <div class="intro-note"><span>✓</span> Informasi porsi dan batas konsumsi selalu terlihat.</div>
+      </section>
+      <section class="login-panel">
+        <form id="login-form" class="login-card">
+          <p class="eyebrow">SELAMAT DATANG</p>
+          <h2>Masuk ke akun Anda</h2>
+          <p class="muted">Gunakan akun petugas untuk mengelola label.</p>
+          <label>Alamat email<input type="email" required placeholder="nama@contoh.com" value="admin@gizilabel.id" /></label>
+          <label>Kata sandi<div class="password-wrap"><input id="password" type="password" required placeholder="Masukkan kata sandi" value="123456" /><button type="button" id="toggle-password" aria-label="Lihat kata sandi">◉</button></div></label>
+          <button class="primary-button" type="submit">Masuk <span>→</span></button>
+          <p class="login-help">Demo: isi email dan kata sandi apa saja.</p>
+        </form>
+      </section>
+    </main>
+
+    <main id="app-page" class="app-page">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">✦</span> GiziLabel</div>
+        <nav>
+          <a class="active" href="#dashboard"><span>▦</span> Dashboard</a>
+          <a href="#riwayat"><span>◷</span> Riwayat Label</a>
+        </nav>
+        <div class="sidebar-bottom"><div class="operator"><span class="avatar">SP</span><div><strong>SPPG Cahaya Rumbuk 3</strong><small>Unit layanan gizi</small></div></div></div>
+      </aside>
+      <section class="workspace" id="dashboard">
+        <header class="topbar"><div><p class="eyebrow">DASHBOARD</p><h1>Buat label nilai gizi</h1><p class="muted">Lengkapi data di bawah ini, lalu cetak label makanan Anda.</p></div><div class="date-box"><span>◷</span> <span id="today"></span></div></header>
+        <div class="dashboard-grid">
+          <form id="nutrition-form" class="form-card">
+            <div class="card-heading"><div><h2>Informasi nilai gizi</h2><p>Data per satu porsi sajian</p></div><span class="step">01</span></div>
+            <div class="field-grid">
+              <label>Energi <span class="unit">kkal</span><input id="energy" type="number" min="0" value="320" /></label>
+              <label>Protein <span class="unit">gram</span><input id="protein" type="number" min="0" step="0.1" value="12" /></label>
+              <label>Lemak <span class="unit">gram</span><input id="fat" type="number" min="0" step="0.1" value="8" /></label>
+              <label>Karbohidrat <span class="unit">gram</span><input id="carbs" type="number" min="0" step="0.1" value="52" /></label>
+              <label>Serat <span class="unit">gram</span><input id="fiber" type="number" min="0" step="0.1" value="5" /></label>
+              <label>Batas waktu konsumsi<input id="deadline" type="datetime-local" required /></label>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-heading compact"><div><h2>Pengaturan cetak</h2><p>Pilih format dan jumlah label</p></div><span class="step">02</span></div>
+            <div class="print-settings"><label class="quantity-label">Jumlah label<input id="quantity" type="number" min="1" step="1" value="1" /></label><div class="portion-select"><p>Ukuran porsi</p><div class="segment"><label><input type="radio" name="portion" value="Kecil" checked /><span>Porsi kecil</span></label><label><input type="radio" name="portion" value="Besar" /><span>Porsi besar</span></label></div></div></div>
+            <button class="primary-button" type="submit">Perbarui pratinjau <span>→</span></button>
+          </form>
+          <section class="preview-column">
+            <div class="preview-top"><div><p class="eyebrow">PRATINJAU</p><h2>Label siap cetak</h2></div><span id="label-count">1 label</span></div>
+            <div class="label-stage"><div id="label-preview" class="nutrition-label">
+              <div class="label-header"><img src="logo-bgn.jpg" class="label-logo" alt="Logo Badan Gizi Nasional" /><div><h3>BADAN GIZI NASIONAL</h3><span class="label-kicker">SPPG CAHAYA RUMBUK 3</span></div><span class="portion-name">Porsi <span id="label-portion">Kecil</span></span></div>
+              <div class="nutrition-title">INFORMASI NILAI GIZI</div>
+              <div class="warning"><span>!</span><strong>Dilarang membawa pulang makanan</strong></div>
+              <div class="nutrition-list"><div><span>Energi</span><b id="label-energy">320 <small>kkal</small></b></div><div><span>Protein</span><b id="label-protein">12 <small>g</small></b></div><div><span>Lemak</span><b id="label-fat">8 <small>g</small></b></div><div><span>Karbohidrat</span><b id="label-carbs">52 <small>g</small></b></div><div><span>Serat</span><b id="label-fiber">5 <small>g</small></b></div><div class="consume-by"><span>KONSUMSI SEBELUM</span><strong id="label-deadline">—</strong></div></div>
+            </div></div>
+            <button id="print-button" class="print-button" type="button"><span>▣</span> Cetak label</button>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
