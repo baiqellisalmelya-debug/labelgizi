@@ -1365,150 +1365,159 @@ input {
 ========================================================= */
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
 
-    @page {
-        size: A4 portrait;
+  html,
+  body {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
 
-        margin: 5mm;
-    }
+  .sidebar,
+  .topbar,
+  .form-card,
+  .preview-top,
+  .print-button {
+    display: none !important;
+  }
 
-    body {
-        background: white;
-    }
+  .app-page,
+  .workspace,
+  .preview-column {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    max-width: none;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+  }
 
-    .sidebar,
-    .topbar,
-    .form-card,
-    .preview-top,
-    .print-button {
-        display: none !important;
-    }
+  .label-stage {
+    display: grid;
+    grid-template-columns: 88mm 88mm;
+    gap: 4mm;
+    width: 180mm;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: white;
+    place-items: start center;
+  }
 
-    .app-page,
-    .workspace,
-    .preview-column {
-        display: block;
+  .nutrition-label {
+    box-sizing: border-box !important;
+    width: 88mm !important;
+    min-height: 46mm !important;
+    height: auto !important;
+    max-height: none !important;
 
-        width: auto;
+    justify-self: center;
 
-        min-height: 0;
+    padding: 2.5mm;
 
-        max-width: none;
+    overflow: visible !important;
 
-        margin: 0;
+    border: .45mm solid #176898;
+    border-radius: 1mm;
+    box-shadow: none;
 
-        padding: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 
-        background: none !important;
-    }
+  .label-header {
+    gap: 2.5mm;
+    margin: -2.5mm -2.5mm 1.2mm;
+    padding: 1.8mm 2.5mm 1.4mm;
+    border-bottom: .5mm solid #176898;
+    background: linear-gradient(90deg, #edf8fe, white);
+  }
 
-    .label-stage {
-        display: grid;
+  .label-logo {
+    width: 9mm;
+    height: 9mm;
+    border-width: .3mm;
+  }
 
-        grid-template-columns:
-            repeat(2, 1fr);
+  .label-kicker {
+    font-size: 4.5pt;
+    letter-spacing: .08em;
+  }
 
-        gap: 3mm;
+  .label-header h3 {
+    margin: .3mm 0;
+    font-size: 9pt;
+    line-height: 1;
+  }
 
-        min-height: 0;
+  .portion-name {
+    margin-top: .3mm;
+    font-size: 5.4pt;
+  }
 
-        padding: 0;
+  .label-header::after {
+    right: 2.5mm;
+    bottom: .3mm;
+    font-size: 4pt;
+  }
 
-        border: 0;
+  .consume-by {
+    margin: 1.2mm 0;
+    padding: 1.2mm 1.7mm;
+  }
 
-        border-radius: 0;
+  .consume-by span,
+  .consume-by strong {
+    font-size: 5.3pt;
+  }
 
-        background: white;
+  .nutrition-list {
+    column-gap: 2.5mm;
+  }
 
-        place-items: start;
-    }
+  .nutrition-list > div {
+    padding: .75mm 0;
+    font-size: 5.5pt;
+  }
 
-    .nutrition-label {
-        width: 88mm;
-        height: 46mm;
+  .nutrition-list b {
+    font-size: 6pt;
+  }
 
-        padding: 2.5mm;
+  .nutrition-list small {
+    font-size: 4.8pt;
+  }
 
-        border:
-            .7mm solid #176898;
+  .warning {
+    gap: 1.5mm;
+    margin-top: 1.2mm;
+    padding: 1.2mm 1.7mm;
+    font-size: 4.8pt;
+    white-space: nowrap;
+  }
 
-        border-radius: 1mm;
+  .warning span {
+    width: 2.7mm;
+    height: 2.7mm;
+    font-size: 4.5pt;
+  }
 
-        box-shadow: none;
-    }
+  .label-footer {
+    margin-top: 1.1mm;
+    padding-top: 1mm;
+    font-size: 4.4pt;
+  }
 
-    .label-header {
-        height: 10.5mm;
-
-        margin:
-            -2.5mm
-            -2.5mm
-            1mm;
-
-        padding:
-            1.5mm
-            2.5mm
-            1mm;
-
-        border-bottom:
-            .5mm solid #8fd3ee;
-    }
-
-    .label-logo {
-        width: 9mm;
-        height: 9mm;
-    }
-
-    .label-identity h3 {
-        font-size: 8.5pt;
-    }
-
-    .sppg-name {
-        font-size: 4.3pt;
-    }
-
-    .nutrition-heading {
-        font-size: 4.7pt;
-    }
-
-    .menu-top-right {
-        top: 1.8mm;
-        right: 2.5mm;
-    }
-
-    .menu-top-right strong {
-        font-size: 5.2pt;
-    }
-
-    .warning {
-        font-size: 4.4pt;
-    }
-
-    .nutrition-list > div {
-        font-size: 5.2pt;
-    }
-
-    .nutrition-list b {
-        font-size: 5.7pt;
-    }
-
-    .nutrition-list small {
-        font-size: 4pt;
-    }
-
-    .nutrition-list > .consume-by span {
-        font-size: 4.2pt;
-    }
-
-    .nutrition-list > .consume-by strong {
-        font-size: 4.3pt;
-    }
-
-    .label-foods > span {
-        font-size: 3.8pt;
-    }
-
-    .label-foods p {
-        font-size: 4.8pt;
-    }
+  .label-stage > * {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
